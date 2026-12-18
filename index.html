@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog SENAI – Mural institucional</title>
+<meta name="senai:search" content="Blog e mural institucional do SENAI para notícias, eventos, projetos, cursos e oportunidades. Tem carrossel de destaques, cards, categorias e um painel de edições para criar e editar conteúdos. Visual azul e laranja, parecido com blogs corporativos como o da Contabilizei.">
+<meta name="description" content="Mural institucional do SENAI: notícias, eventos, projetos, cursos e oportunidades.">
+<meta property="og:title" content="Blog SENAI – Mural institucional">
+<meta property="og:description" content="Comunicação interna, notícias, eventos e projetos do SENAI.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="Senai Web.css">
+<style>
+/* ===== Tokens (claro / escuro) ===== */
+:root{--brand:#003c8f;--link:#003c8f;--or:#f7941d;--bg:#f4f6f9;--card:#fff;--tx:#14213d;--mut:#4f5b72;--bd:#dfe5ee;--sh:0 2px 10px rgba(0,30,80,.1);--r:14px;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#0b3a8f;--link:#8db8ff;--bg:#0d1526;--card:#16213a;--tx:#e8edf7;--mut:#a9b5cb;--bd:#27345a;--sh:0 2px 10px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--brand:#0b3a8f;--link:#8db8ff;--bg:#0d1526;--card:#16213a;--tx:#e8edf7;--mut:#a9b5cb;--bd:#27345a;--sh:0 2px 10px rgba(0,0,0,.4);color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);line-height:1.5}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:30}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.55rem 1.1rem;font-weight:600;cursor:pointer;font-size:.9rem;transition:filter .2s}
+.btn:hover{filter:brightness(1.15)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--link);border:1.5px solid currentColor}
+.btn.cta{background:var(--or);color:#1a1a1a}
+.tag{background:var(--or);color:#1a1a1a;font-size:.7rem;font-weight:700;padding:.15rem .65rem;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+/* ===== Cabeçalho ===== */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:#fff;box-shadow:var(--sh)}
+.hin{max-width:1280px;margin:auto;padding:.7rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{margin:0;font-size:1.4rem;font-weight:700;display:flex;align-items:center;gap:.5rem;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}.logo small{font-weight:400;font-size:.8rem;opacity:.85}
+nav.menu{margin-left:auto;display:none;gap:.3rem;flex-direction:column;width:100%}
+nav.menu.open{display:flex}
+nav.menu a{color:#fff;text-decoration:none;padding:.5rem .8rem;border-radius:8px;font-weight:600;font-size:.92rem}
+nav.menu a:hover{background:rgba(255,255,255,.15)}
+#burger{margin-left:auto;background:none;border:1.5px solid #fff;color:#fff;border-radius:8px;padding:.35rem .6rem;font-size:1.2rem;cursor:pointer}
+#adminBtn{order:3}
+@media(min-width:900px){#burger{display:none}nav.menu{display:flex;flex-direction:row;width:auto}#adminBtn{order:0}}
+/* ===== Layout ===== */
+.wrap{max-width:1280px;margin:auto;padding:1rem;display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:270px minmax(0,1fr)}}
+aside{align-self:start;background:var(--card);border-radius:var(--r);padding:1rem;box-shadow:var(--sh)}
+@media(min-width:900px){aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 76px)}}
+aside h2{font-size:1rem;margin:1rem 0 .5rem}
+#q{width:100%;padding:.6rem .9rem;border-radius:999px;border:1px solid var(--bd);background:var(--bg)}
+#sideCats{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.ci{display:flex;align-items:center;gap:.7rem;width:100%;background:var(--bg);border:2px solid transparent;border-radius:10px;padding:.35rem;cursor:pointer;text-align:left;font-weight:600}
+.ci img{width:46px;height:46px;border-radius:8px;object-fit:cover}.ci.on,.ci:hover{border-color:var(--or)}
+main h2.sec{font-size:1.4rem;color:var(--link);margin:2rem 0 1rem;border-left:5px solid var(--or);padding-left:.7rem}
+#fl{margin-bottom:1rem;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}#fl:empty{display:none}
+/* ===== Carrossel ===== */
+.car{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:#000;box-shadow:var(--sh)}
+@media(min-width:640px){.car{aspect-ratio:16/7}}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}.sl.on{opacity:1;pointer-events:auto}
+.sl img{width:100%;height:100%;object-fit:cover}
+.ov{position:absolute;inset:auto 0 0;padding:2rem 3.4rem 2.4rem;color:#fff;background:linear-gradient(transparent,rgba(0,20,60,.9))}
+.ov h2{margin:.4rem 0;font-size:clamp(1.15rem,3vw,1.9rem)}.ov p{margin:0 0 .7rem;max-width:60ch;font-size:.95rem}
+.ar{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#003c8f;font-size:1.5rem;cursor:pointer;z-index:2}
+.prev{left:8px}.next{right:8px}
+.dots{position:absolute;bottom:10px;inset-inline:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.dots button{width:12px;height:12px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer}.dots .on{background:var(--or)}
+/* ===== Cards ===== */
+.grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.grid.c4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 22px rgba(0,30,80,.18)}
+.card>img{aspect-ratio:16/9;object-fit:cover;width:100%}
+.cb{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1;align-items:flex-start}
+.cb h3{margin:0;font-size:1.05rem}.cb p{margin:0;color:var(--mut);font-size:.9rem;flex:1}
+.meta{display:flex;gap:.6rem;align-items:center;font-size:.8rem;color:var(--mut)}
+.empty{color:var(--mut)}
+footer{text-align:center;color:var(--mut);padding:2rem 1rem;font-size:.85rem}
+/* ===== Painel ===== */
+#admin{max-width:1280px;margin:auto;padding:1rem}
+.ah{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}.ah h2{margin:0;color:var(--link)}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1rem 0;border-bottom:2px solid var(--bd)}
+.tabs button{background:none;border:0;padding:.6rem 1rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs [aria-selected=true]{border-color:var(--or);color:var(--link)}
+.note{background:var(--card);border-left:4px solid var(--or);padding:.6rem .9rem;border-radius:8px}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0;grid-column:1/-1}
+.pf fieldset{border:1px solid var(--bd);border-radius:var(--r);background:var(--card);display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));padding:1rem;margin:0 0 1rem}
+.pf legend{font-weight:700;color:var(--link)}
+label{display:grid;gap:.25rem;font-weight:600;font-size:.85rem}
+label.full,.full{grid-column:1/-1}
+label.chk{display:flex;align-items:center;gap:.5rem}
+input,select,textarea{padding:.5rem .6rem;border:1px solid var(--bd);border-radius:8px;background:var(--bg);width:100%}
+input[type=checkbox]{width:auto}
+.pv{max-height:150px;border-radius:8px;object-fit:cover}
+.tw{overflow-x:auto;background:var(--card);border-radius:var(--r);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{padding:.55rem .8rem;text-align:left;border-bottom:1px solid var(--bd);vertical-align:middle}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap}.acts button{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:.25rem .6rem;cursor:pointer}
+.thumb{width:48px;height:32px;object-fit:cover;border-radius:6px}
+/* ===== Modal e aviso ===== */
+dialog{max-width:min(720px,94vw);max-height:90vh;overflow:auto;border:0;border-radius:var(--r);padding:0;background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(0,10,40,.65)}
+.pd{padding:1.2rem 1.4rem 1.6rem}.pd h2{margin:.5rem 0}.sub{font-weight:600;color:var(--mut)}
+.slug{font-size:.78rem;color:var(--mut)}.share{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.9rem}.share a{color:var(--link);font-weight:600}
+.x{position:sticky;top:0;float:right;margin:.5rem;z-index:2}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:#14213d;color:#fff;padding:.6rem 1.1rem;border-radius:999px;z-index:50;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<!-- ===== Cabeçalho ===== -->
+<header class="top" id="top">
+  <div class="hin">
+    <h1 class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#f7941d"/><path d="M8 21l8-12 8 12z" fill="#003c8f"/></svg>SENAI <small>Blog</small></h1>
+    <button id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="#top">Início</a><a href="#destaques">Destaques</a><a href="#recentes">Recentes</a><a href="#categorias">Categorias</a>
+    </nav>
+    <button class="btn cta" id="adminBtn">Painel de Edições</button>
+  </div>
+</header>
+
+<!-- ===== Site público ===== -->
+<div class="wrap" id="site">
+  <aside aria-label="Busca e categorias">
+    <label for="q" class="full">Buscar conteúdos</label>
+    <input id="q" type="search" placeholder="Digite para filtrar…">
+    <h2>Categorias</h2>
+    <ul id="sideCats"></ul>
+  </aside>
+  <main>
+    <section id="car" class="car" aria-label="Destaques principais" aria-roledescription="carrossel"></section>
+    <div id="fl" aria-live="polite"></div>
+    <section aria-labelledby="h-dest"><h2 class="sec" id="h-dest"><span id="destaques">Destaques</span></h2><div class="grid" id="feat"></div></section>
+    <section aria-labelledby="h-rec"><h2 class="sec" id="h-rec"><span id="recentes">Recentes</span></h2><div class="grid" id="rec"></div></section>
+    <section aria-labelledby="h-cat"><h2 class="sec" id="h-cat"><span id="categorias">Categorias</span></h2><div class="grid c4" id="cats"></div></section>
+  </main>
+</div>
+
+<!-- ===== Painel administrativo ===== -->
+<section id="admin" hidden aria-label="Painel de Edições"></section>
+
+<footer>© SENAI – Mural institucional · protótipo com dados salvos no navegador</footer>
+
+<dialog id="dlg" aria-label="Conteúdo"><button class="btn x" data-close aria-label="Fechar">✕</button><div id="dlgBody"></div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script>
+
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const fmt=d=>d?new Date(d+'T12:00').toLocaleDateString('pt-BR'):'';
+// Imagem de exemplo (SVG embutido; imagens externas são bloqueadas na publicação)
+const ph=h=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},70%,26%)"/><stop offset="1" stop-color="hsl(${(h+45)%360},80%,50%)"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><circle cx="650" cy="90" r="130" fill="#fff" fill-opacity=".1"/><circle cx="110" cy="410" r="170" fill="#fff" fill-opacity=".08"/></svg>`);
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2800)}
+function readImg(f,cb){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/i.width),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.8))};i.onerror=()=>toast('Arquivo de imagem inválido');i.src=r.result};r.readAsDataURL(f)}
+
+/* ===== Dados e persistência (localStorage) ===== */
+const KEY='senai-blog-v1';let S,canSave=true;
+const ago=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10);
+function seed(){
+  const c=[['Notícias','Novidades e comunicados da unidade.',210],['Eventos','Feiras, palestras e visitas técnicas.',28],['Projetos','Inovação e indústria 4.0.',160],['Cursos','Qualificação e formação profissional.',262],['Oportunidades','Vagas, bolsas e parcerias.',340],['Cultura','Bem-estar e integração das equipes.',95]];
+  const cats=c.map((x,i)=>({id:'c'+i,title:x[0],desc:x[1],img:ph(x[2]),order:i+1}));
+  const p=[['Inscrições abertas para Mecatrônica','Nova turma com laboratórios renovados e aulas práticas.','c3','Curso',262,1,1,1],
+   ['Semana da Indústria 4.0','Palestras, demonstrações e visitas guiadas aos laboratórios.','c1','Evento',28,3,1,1],
+   ['Projeto de robótica vence prêmio estadual','Alunos desenvolveram um braço robótico de baixo custo.','c2','Projeto',160,5,1,1],
+   ['Parceria abre 40 vagas de estágio','Empresas parceiras selecionam alunos de diversas áreas.','c4','Oportunidade',340,8,0,0],
+   ['Novo portal de comunicação interna','Mural digital reúne avisos, agenda e projetos em um só lugar.','c0','Notícia',210,10,0,0],
+   ['Torneio de integração entre turmas','Atividades esportivas e culturais para colaboradores e alunos.','c5','Notícia',95,12,0,0],
+   ['Workshop de automação industrial','Oficina prática com CLPs e sensores.','c1','Evento',190,15,0,0],
+   ['Curso de soldagem com nova certificação','Carga horária ampliada e certificação reconhecida.','c3','Curso',20,20,0,0]];
+  const posts=p.map((x,i)=>({id:'p'+i,title:x[0],sub:'',desc:x[1],body:x[1]+'\n\nEste é um conteúdo de exemplo do mural SENAI. Edite o texto completo, a imagem, a categoria e o link pelo Painel de Edições.',cat:x[2],type:x[3],img:ph(x[4]),date:ago(x[5]),sched:'',feat:!!x[6],car:!!x[7],cta:'Ler mais',link:'',status:'publicado'}));
+  return{cats,posts,users:[{id:'u1',name:'Ana Souza',role:'Administrador'},{id:'u2',name:'Bruno Lima',role:'Editor'},{id:'u3',name:'Carla Dias',role:'Leitor'}],recents:6,role:'Administrador'};
+}
+try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):null}catch(e){canSave=false}
+if(!S||!S.posts)S=seed();
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Armazenamento cheio: use imagens menores.')}}
+
+/* ===== Estado e consultas ===== */
+let Q='',CAT='',CI=0,T='conteudos',EDIT=null,EP=null,CE=null,CP=null,IMG='',DEL=null;
+const catName=id=>(S.cats.find(c=>c.id===id)||{}).title||'Sem categoria';
+const pub=p=>p.status==='publicado'&&(!p.sched||new Date(p.sched)<=new Date());
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+const list=()=>S.posts.filter(pub).filter(p=>(!CAT||p.cat===CAT)&&(!Q||(p.title+p.sub+p.desc+p.body).toLowerCase().includes(Q))).sort(byDate);
+const canEdit=()=>S.role!=='Leitor',isAdm=()=>S.role==='Administrador';
+
+/* ===== Site público ===== */
+const card=p=>`<article class="card"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><div class="cb"><div class="meta"><span class="tag">${esc(catName(p.cat))}</span><time>${fmt(p.date)}</time></div><h3>${esc(p.title)}</h3><p>${esc(p.desc)}</p><button class="btn ghost" data-read="${p.id}">${esc(p.cta||'Ler mais')}</button></div></article>`;
+const cards=a=>a.length?a.map(card).join(''):'<p class="empty">Nenhum conteúdo encontrado.</p>';
+function renderSite(){
+  const all=S.posts.filter(pub),L=list(),cs=[...S.cats].sort((a,b)=>a.order-b.order);
+  $('#sideCats').innerHTML=cs.map(c=>`<li><button class="ci${CAT===c.id?' on':''}" data-cat="${c.id}" aria-pressed="${CAT===c.id}"><img src="${c.img}" alt="" loading="lazy"><span>${esc(c.title)}</span></button></li>`).join('');
+  const sl=all.filter(p=>p.car).sort(byDate),car=$('#car');
+  car.hidden=!sl.length||!!(Q||CAT);
+  car.innerHTML=sl.map((p,i)=>`<div class="sl${i?'':' on'}" role="group" aria-roledescription="slide" aria-label="${i+1} de ${sl.length}"><img src="${p.img}" alt="${esc(p.title)}"><div class="ov"><span class="tag">${esc(catName(p.cat))}</span><h2>${esc(p.title)}</h2><p>${esc(p.desc)}</p><button class="btn cta" data-read="${p.id}">${esc(p.cta||'Ler mais')}</button></div></div>`).join('')
+   +`<button class="ar prev" data-car="-1" aria-label="Slide anterior">‹</button><button class="ar next" data-car="1" aria-label="Próximo slide">›</button><div class="dots">${sl.map((_,i)=>`<button data-dot="${i}" aria-label="Ir para o slide ${i+1}"${i?'':' class="on"'}></button>`).join('')}</div>`;
+  CI=0;
+  $('#fl').innerHTML=(Q||CAT)?`Filtro ativo${CAT?': '+esc(catName(CAT)):''}${Q?' · busca “'+esc(Q)+'”':''} <button class="btn ghost" data-clear>Limpar</button>`:'';
+  $('#feat').innerHTML=cards(L.filter(p=>p.feat));
+  $('#rec').innerHTML=cards(L.slice(0,S.recents));
+  $('#cats').innerHTML=cs.map(c=>`<article class="card"><img src="${c.img}" alt="Ilustração da categoria ${esc(c.title)}" loading="lazy"><div class="cb"><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p><button class="btn ghost" data-cat="${c.id}">Ver conteúdos (${all.filter(p=>p.cat===c.id).length})</button></div></article>`).join('');
+}
+function go(n){const s=$$('.sl');if(!s.length)return;CI=(n+s.length)%s.length;s.forEach((x,i)=>x.classList.toggle('on',i===CI));$$('.dots button').forEach((x,i)=>x.classList.toggle('on',i===CI))}
+let paused=false;const car=$('#car');
+['mouseenter','focusin'].forEach(e=>car.addEventListener(e,()=>paused=true));['mouseleave','focusout'].forEach(e=>car.addEventListener(e,()=>paused=false));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!paused&&!car.hidden)go(CI+1)},6000);
+
+/* Leitura do conteúdo / pré-visualização */
+function show(p){
+  const u=location.href.split('#')[0],t=encodeURIComponent(p.title),ext=/^https?:/.test(p.link||'');
+  $('#dlgBody').innerHTML=`<img src="${p.img||ph(210)}" alt="${esc(p.title)}"><div class="pd"><div class="meta"><span class="tag">${esc(catName(p.cat))}</span><time>${fmt(p.date)}</time><span>${esc(p.type)}</span></div><h2>${esc(p.title)}</h2>${p.sub?`<p class="sub">${esc(p.sub)}</p>`:''}${(p.body||p.desc||'').split(/\n+/).map(x=>`<p>${esc(x)}</p>`).join('')}${p.link?`<p><a class="btn cta" style="text-decoration:none;display:inline-block" href="${esc(p.link)}"${ext?' target="_blank" rel="noopener"':''}>${esc(p.cta||'Saiba mais')}</a></p>`:''}<p class="slug">URL amigável: /${slug(p.title)}</p><div class="share">Compartilhar: <a href="https://wa.me/?text=${t}%20${encodeURIComponent(u)}" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:?subject=${t}&body=${encodeURIComponent(u)}">E-mail</a></div></div>`;
+  $('#dlg').showModal();
+}
+
+/* ===== Painel de Edições ===== */
+const TYPES=['Notícia','Evento','Projeto','Curso','Oportunidade'];
+const stat=p=>p.status!=='publicado'?'Rascunho':(p.sched&&new Date(p.sched)>new Date()?'Agendado':'Publicado');
+const dis=ok=>ok?'':' disabled';
+const blank=()=>({id:'',title:'',sub:'',desc:'',body:'',cat:(S.cats[0]||{}).id||'',type:'Notícia',img:'',date:ago(0),sched:'',feat:false,car:false,cta:'Ler mais',link:'',status:'rascunho'});
+const opts=(a,v)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]===v?' selected':''}>${esc(x[1])}</option>`).join('');
+const PANES={
+ conteudos(){
+  const f=EDIT?`<form id="pf" class="pf"><fieldset${dis(canEdit())}><legend>${EDIT==='new'?'Novo conteúdo':'Editar conteúdo'}</legend>
+  <label>Título<input name="title" required></label><label>Subtítulo<input name="sub"></label>
+  <label class="full">Descrição breve (card)<textarea name="desc" rows="2"></textarea></label>
+  <label class="full">Conteúdo completo<textarea name="body" rows="6"></textarea></label>
+  <label>Categoria<select name="cat">${opts(S.cats.map(c=>[c.id,c.title]),EP.cat)}</select></label>
+  <label>Tipo<select name="type">${opts(TYPES.map(t=>[t,t]),EP.type)}</select></label>
+  <label>Data<input type="date" name="date" required></label><label>Agendar publicação (data e hora)<input type="datetime-local" name="sched"></label>
+  <label>Status<select name="status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></label>
+  <label>Texto do botão<input name="cta"></label><label class="full">Link interno ou externo<input name="link" placeholder="https://… ou #categorias"></label>
+  <label>Imagem (envio ou substituição)<input type="file" accept="image/*" id="file"></label><img class="pv" id="pv" alt="Prévia da imagem" src="${IMG||ph(210)}">
+  <label class="chk"><input type="checkbox" name="feat">Aparece em Destaques</label><label class="chk"><input type="checkbox" name="car">Aparece no carrossel</label>
+  <div class="bar"><button class="btn" type="submit">Salvar</button><button class="btn ghost" type="button" data-a="prev">Pré-visualizar</button><button class="btn ghost" type="button" data-a="cancel">Cancelar</button></div></fieldset></form>`:'';
+  return `<div class="bar"><button class="btn" data-a="new"${dis(canEdit())}>+ Novo conteúdo</button></div>${f}<div class="tw"><table><thead><tr><th>Título</th><th>Categoria</th><th>Tipo</th><th>Status</th><th>Ações</th></tr></thead><tbody>${S.posts.map(p=>`<tr><td>${esc(p.title)}</td><td>${esc(catName(p.cat))}</td><td>${esc(p.type)}</td><td>${stat(p)}</td><td class="acts"><button data-a="view" data-id="${p.id}">Ver</button><button data-a="edit" data-id="${p.id}"${dis(canEdit())}>Editar</button><button data-a="del" data-id="${p.id}"${dis(canEdit())}>${DEL===p.id?'Confirmar?':'Excluir'}</button></td></tr>`).join('')}</tbody></table></div>`;
+ },
+ categorias(){
+  const f=CE?`<form id="cf" class="pf"><fieldset${dis(isAdm())}><legend>${CE==='new'?'Nova categoria':'Editar categoria'}</legend>
+  <label>Título<input name="title" required></label><label>Ordem de exibição<input type="number" min="1" name="order"></label>
+  <label class="full">Descrição<input name="desc"></label><label>Imagem<input type="file" accept="image/*" id="cfile"></label><img class="pv" id="pv" alt="Prévia da imagem" src="${IMG||ph(210)}">
+  <div class="bar"><button class="btn" type="submit">Salvar</button><button class="btn ghost" type="button" data-a="ccancel">Cancelar</button></div></fieldset></form>`:'';
+  return `${isAdm()?'':'<p class="note">Somente administradores gerenciam categorias.</p>'}<div class="bar"><button class="btn" data-a="cnew"${dis(isAdm())}>+ Nova categoria</button></div>${f}<div class="tw"><table><thead><tr><th>Imagem</th><th>Título</th><th>Ordem</th><th>Ações</th></tr></thead><tbody>${[...S.cats].sort((a,b)=>a.order-b.order).map(c=>`<tr><td><img class="thumb" src="${c.img}" alt=""></td><td>${esc(c.title)}</td><td>${c.order}</td><td class="acts"><button data-a="cedit" data-id="${c.id}"${dis(isAdm())}>Editar</button><button data-a="cdel" data-id="${c.id}"${dis(isAdm())}>${DEL===c.id?'Confirmar?':'Excluir'}</button></td></tr>`).join('')}</tbody></table></div>`;
+ },
+ destaques(){
+  return `<fieldset${dis(canEdit())} style="border:0;padding:0;margin:0"><p class="note">Escolha o que aparece no carrossel e em Destaques. A seção Recentes mostra os conteúdos publicados mais novos.</p><label style="max-width:260px;margin:.8rem 0">Quantidade em Recentes (1 a 12)<input type="number" id="rc" min="1" max="12" value="${S.recents}"></label><div class="tw"><table><thead><tr><th>Conteúdo</th><th>Carrossel</th><th>Destaque</th></tr></thead><tbody>${S.posts.map(p=>`<tr><td>${esc(p.title)}</td><td><input type="checkbox" data-f="car" data-id="${p.id}" aria-label="Carrossel: ${esc(p.title)}"${p.car?' checked':''}></td><td><input type="checkbox" data-f="feat" data-id="${p.id}" aria-label="Destaque: ${esc(p.title)}"${p.feat?' checked':''}></td></tr>`).join('')}</tbody></table></div></fieldset>`;
+ },
+ usuarios(){
+  return `${isAdm()?'':'<p class="note">Somente administradores gerenciam usuários.</p>'}<fieldset${dis(isAdm())} style="border:0;padding:0;margin:0"><div class="tw"><table><thead><tr><th>Nome</th><th>Perfil</th><th>Ações</th></tr></thead><tbody>${S.users.map(u=>`<tr><td>${esc(u.name)}</td><td><select data-u="${u.id}" aria-label="Perfil de ${esc(u.name)}">${['Administrador','Editor','Leitor'].map(r=>`<option${u.role===r?' selected':''}>${r}</option>`).join('')}</select></td><td class="acts"><button data-a="udel" data-id="${u.id}">${DEL===u.id?'Confirmar?':'Remover'}</button></td></tr>`).join('')}</tbody></table></div>
+  <form id="uf" class="bar"><label>Novo usuário<input name="name" required></label><label>Perfil<select name="role"><option>Editor</option><option>Leitor</option><option>Administrador</option></select></label><button class="btn" type="submit" style="align-self:end">Adicionar</button></form></fieldset>`;
+ }
+};
+function renderAdmin(){
+  const tabs=[['conteudos','Conteúdos'],['categorias','Categorias'],['destaques','Destaques e recentes'],['usuarios','Usuários']];
+  $('#admin').innerHTML=`<div class="ah"><h2>Painel de Edições</h2><label>Perfil ativo (simulação)<select id="role">${['Administrador','Editor','Leitor'].map(r=>`<option${S.role===r?' selected':''}>${r}</option>`).join('')}</select></label></div>
+  <div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${T===t[0]}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>${S.role==='Leitor'?'<p class="note">Perfil Leitor: somente visualização.</p>':''}${PANES[T]()}`;
+  const f=$('#pf');if(f){['title','sub','desc','body','cat','type','date','sched','status','cta','link'].forEach(k=>f[k].value=EP[k]||'');f.feat.checked=!!EP.feat;f.car.checked=!!EP.car}
+  const c=$('#cf');if(c){c.title.value=CP.title;c.desc.value=CP.desc;c.order.value=CP.order}
+}
+const all=()=>{renderSite();if(!$('#admin').hidden)renderAdmin()};
+function setView(a){$('#site').hidden=a;$('#admin').hidden=!a;$('#adminBtn').textContent=a?'← Voltar ao site':'Painel de Edições';if(a)renderAdmin()}
+function readForm(){const f=$('#pf'),o={...EP};['title','sub','desc','body','cat','type','date','sched','status','cta','link'].forEach(k=>o[k]=f[k].value.trim());o.feat=f.feat.checked;o.car=f.car.checked;o.img=IMG||ph(210);o.cta=o.cta||'Ler mais';return o}
+
+/* ===== Eventos ===== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.closest('nav.menu')){setView(false);$('#menu').classList.remove('open')}
+  if(t.id==='adminBtn'){DEL=null;setView($('#admin').hidden);window.scrollTo(0,0);return}
+  if(t.id==='burger'){const o=$('#menu').classList.toggle('open');t.setAttribute('aria-expanded',o);return}
+  if(t.dataset.close!==undefined){$('#dlg').close();return}
+  if(t.dataset.read){const p=S.posts.find(x=>x.id===t.dataset.read);if(p)show(p);return}
+  if(t.dataset.car){go(CI+ +t.dataset.car);return}
+  if(t.dataset.dot){go(+t.dataset.dot);return}
+  if(t.dataset.cat){CAT=CAT===t.dataset.cat?'':t.dataset.cat;renderSite();$('#destaques').scrollIntoView();$('#menu').classList.remove('open');return}
+  if(t.dataset.clear!==undefined){CAT='';Q='';$('#q').value='';renderSite();return}
+  if(t.dataset.tab){T=t.dataset.tab;EDIT=CE=null;DEL=null;renderAdmin();return}
+  const a=t.dataset.a,id=t.dataset.id;if(!a)return;
+  const keep=a==='del'||a==='cdel'||a==='udel';if(!keep)DEL=null;
+  if(a==='new'){EDIT='new';EP=blank();IMG=''}
+  else if(a==='edit'){EDIT=id;EP={...S.posts.find(p=>p.id===id)};IMG=EP.img}
+  else if(a==='view'){show(S.posts.find(p=>p.id===id));return}
+  else if(a==='prev'){show(readForm());return}
+  else if(a==='cancel'){EDIT=null}
+  else if(a==='cnew'){CE='new';CP={id:'',title:'',desc:'',order:S.cats.length+1};IMG=''}
+  else if(a==='cedit'){CE=id;CP={...S.cats.find(c=>c.id===id)};IMG=CP.img}
+  else if(a==='ccancel'){CE=null}
+  else if(keep){
+    if(DEL!==id){DEL=id;renderAdmin();return}
+    DEL=null;
+    if(a==='del')S.posts=S.posts.filter(p=>p.id!==id);
+    if(a==='cdel'){S.cats=S.cats.filter(c=>c.id!==id);S.posts.forEach(p=>{if(p.cat===id)p.cat=''});if(CAT===id)CAT=''}
+    if(a==='udel')S.users=S.users.filter(u=>u.id!==id);
+    save();toast('Removido');all();return;
+  }
+  renderAdmin();
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='role'){S.role=t.value;save();renderAdmin()}
+  else if(t.id==='file'||t.id==='cfile')readImg(t.files[0],u=>{IMG=u;$('#pv').src=u});
+  else if(t.dataset.f){S.posts.find(p=>p.id===t.dataset.id)[t.dataset.f]=t.checked;save();renderSite()}
+  else if(t.id==='rc'){S.recents=Math.max(1,Math.min(12,+t.value||6));save();renderSite()}
+  else if(t.dataset.u){S.users.find(u=>u.id===t.dataset.u).role=t.value;save()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target;
+  if(f.id==='pf'){const o=readForm();if(EDIT==='new'){o.id='p'+Date.now();S.posts.unshift(o)}else S.posts=S.posts.map(p=>p.id===EDIT?o:p);EDIT=null;save();toast('Conteúdo salvo');all()}
+  if(f.id==='cf'){const o={...CP,title:f.title.value.trim(),desc:f.desc.value.trim(),order:+f.order.value||1,img:IMG||ph(210)};if(CE==='new'){o.id='c'+Date.now();S.cats.push(o)}else S.cats=S.cats.map(c=>c.id===CE?o:c);CE=null;save();toast('Categoria salva');all()}
+  if(f.id==='uf'){S.users.push({id:'u'+Date.now(),name:f.name.value.trim(),role:f.role.value});save();all()}
+});
+$('#q').addEventListener('input',e=>{Q=e.target.value.trim().toLowerCase();renderSite()});
+
+renderSite();
+</script>
+</body>
+</html>
